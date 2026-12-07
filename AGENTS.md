@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Rank (rank, rank_number) is written only by server code from the Roblox groups API; users have no UPDATE grant on it. Why: rank must reflect the real group.
+- Roblox linking uses a code placed in the Roblox profile description (no OAuth secrets needed). Why: proves account ownership.
+- Discord linking uses OAuth via /api/public/discord/callback with DISCORD_CLIENT_ID/DISCORD_CLIENT_SECRET secrets and one-time states in discord_oauth_states. Why: verified identity.
+- First registered account becomes admin (handle_new_user trigger); roles live in user_roles. Why: bootstrap without hardcoded credentials.
