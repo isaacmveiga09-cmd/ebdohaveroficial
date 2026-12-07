@@ -32,7 +32,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <Link to="/" className="flex min-w-0 items-center gap-2">
-          <Brasao className="h-9 w-9 shrink-0" />
+          <Brasao className="h-10 w-auto shrink-0" />
           <span className="truncate font-display text-lg font-bold tracking-widest text-gold">EB DO HAVER</span>
         </Link>
         <nav className="flex shrink-0 items-center gap-1 text-sm">

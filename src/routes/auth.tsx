@@ -52,7 +52,7 @@ function AuthPage() {
   return (
     <main className="bg-hero flex min-h-[calc(100vh-4rem)] items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm rounded-md border border-border bg-card p-6">
-        <Brasao className="mx-auto h-20 w-20" />
+        <Brasao className="mx-auto h-24 w-auto" />
         <h1 className="mt-3 text-center font-display text-2xl tracking-widest text-gold">ACESSO MILITAR</h1>
         <Tabs defaultValue="login" className="mt-6">
           <TabsList className="grid w-full grid-cols-2">

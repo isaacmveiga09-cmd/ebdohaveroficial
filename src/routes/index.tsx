@@ -28,7 +28,7 @@ function Index() {
     <main>
       <section className="bg-hero border-b border-border">
         <div className="mx-auto flex max-w-6xl flex-col items-center px-4 py-20 text-center md:py-28">
-          <Brasao className="h-44 w-40 drop-shadow-2xl md:h-56 md:w-52" />
+          <Brasao className="h-44 w-auto drop-shadow-2xl md:h-60 md:w-auto" />
           <p className="mt-8 text-xs uppercase tracking-[0.4em] text-muted-foreground">Exército Brasileiro</p>
           <h1 className="mt-2 font-display text-5xl font-bold tracking-widest text-gold md:text-7xl">EB DO HAVER</h1>
           <p className="mt-4 max-w-xl text-muted-foreground">Braço forte, mão amiga. Portal institucional para registro e gestão dos militares.</p>
