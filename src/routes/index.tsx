@@ -1,52 +1,33 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Shield, Users, Link2 } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ExternalLink } from "lucide-react";
 import { Brasao } from "@/components/Brasao";
+import { RobloxLogin } from "@/components/RobloxLogin";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "EB do Haver — Exército Brasileiro" },
-      { name: "description", content: "Portal oficial do EB do Haver: cadastro, perfil militar e patentes sincronizadas com o Roblox." },
-      { property: "og:title", content: "EB do Haver — Exército Brasileiro" },
-      { property: "og:description", content: "Portal oficial do EB do Haver." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => ({ meta: [
+    { title: "EB do Haver — Exército Brasileiro" },
+    { name: "description", content: "Portal militar do EB do Haver. Acesso com Roblox e patentes oficiais do grupo 583104645." },
+    { property: "og:title", content: "EB do Haver — Exército Brasileiro" },
+    { property: "og:description", content: "Portal militar com acesso Roblox e conexão Discord." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   component: Index,
 });
-
-const items = [
-  { icon: Shield, t: "Perfil militar", d: "Nome de guerra, patente, divisão e cargo em um só lugar." },
-  { icon: Link2, t: "Roblox e Discord", d: "Vincule suas contas com verificação segura." },
-  { icon: Users, t: "Patentes oficiais", d: "Sincronizadas diretamente com o grupo Roblox do EB." },
-];
-
 function Index() {
-  return (
-    <main>
-      <section className="bg-hero border-b border-border">
-        <div className="mx-auto flex max-w-6xl flex-col items-center px-4 py-20 text-center md:py-28">
-          <Brasao className="h-44 w-auto drop-shadow-2xl md:h-60 md:w-auto" />
-          <p className="mt-8 text-xs uppercase tracking-[0.4em] text-muted-foreground">Exército Brasileiro</p>
-          <h1 className="mt-2 font-display text-5xl font-bold tracking-widest text-gold md:text-7xl">EB DO HAVER</h1>
-          <p className="mt-4 max-w-xl text-muted-foreground">Braço forte, mão amiga. Portal institucional para registro e gestão dos militares.</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button asChild size="lg"><Link to="/auth">Alistar-se / Entrar</Link></Button>
-            <Button asChild size="lg" variant="outline"><Link to="/perfil">Meu perfil</Link></Button>
-          </div>
+  return <main>
+    <section className="relative overflow-hidden border-b border-border">
+      <div className="mx-auto flex min-h-[calc(100svh-10rem)] max-w-6xl flex-col justify-center px-5 py-12 sm:px-8">
+        <div className="relative z-10">
+          <div className="mb-7 flex items-center gap-3"><span className="h-px w-10 bg-primary" /><p className="text-xs font-semibold uppercase text-primary">Exército Brasileiro</p></div>
+          <h1 className="max-w-3xl font-display text-5xl font-bold uppercase leading-[1.05] sm:text-7xl lg:text-8xl">Exército Brasileiro<br /><span className="text-primary">do Haver</span></h1>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">Braço forte. Mão amiga.</p>
+          <div className="mt-8"><RobloxLogin /></div>
+          <Button asChild variant="link" className="mt-4 px-0 text-muted-foreground"><a href="https://www.roblox.com/communities/583104645" target="_blank" rel="noreferrer">Grupo oficial no Roblox <ExternalLink className="size-3" /></a></Button>
         </div>
-      </section>
-      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-14 md:grid-cols-3">
-        {items.map(({ icon: I, t, d }) => (
-          <div key={t} className="rounded-md border border-border bg-card p-6">
-            <I className="h-6 w-6 text-gold" />
-            <h2 className="mt-3 font-display text-xl tracking-wide">{t}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{d}</p>
-          </div>
-        ))}
-      </section>
-    </main>
-  );
+        <Brasao className="pointer-events-none absolute right-5 top-16 h-80 w-auto opacity-[0.08] sm:right-16 sm:top-10 sm:h-[30rem] lg:opacity-20" />
+      </div>
+    </section>
+    <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-muted-foreground sm:px-8"><span>EB DO HAVER · EXÉRCITO BRASILEIRO</span><span>HONRA · DISCIPLINA · LEALDADE</span></footer>
+  </main>;
 }

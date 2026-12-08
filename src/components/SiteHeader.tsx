@@ -10,7 +10,7 @@ export function SiteHeader() {
   const qc = useQueryClient();
   const navigate = useNavigate();
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => setUid(data.session?.user.id ?? null));
+    supabase.auth.getUser().then(({ data }) => setUid(data.user?.id ?? null));
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setUid(s?.user.id ?? null));
     return () => data.subscription.unsubscribe();
   }, []);
@@ -18,7 +18,8 @@ export function SiteHeader() {
     queryKey: ["is-admin", uid],
     enabled: !!uid,
     queryFn: async () => {
-      const { data } = await supabase.rpc("has_role", { _user_id: uid!, _role: "admin" });
+      if (!uid) return false;
+      const { data } = await supabase.rpc("has_role", { _user_id: uid, _role: "admin" });
       return !!data;
     },
   });
@@ -33,7 +34,7 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <Link to="/" className="flex min-w-0 items-center gap-2">
           <Brasao className="h-10 w-auto shrink-0" />
-          <span className="truncate font-display text-lg font-bold tracking-widest text-gold">EB DO HAVER</span>
+          <span className="truncate font-display text-lg font-bold text-foreground">EB DO HAVER</span>
         </Link>
         <nav className="flex shrink-0 items-center gap-1 text-sm">
           {uid ? (
@@ -43,7 +44,7 @@ export function SiteHeader() {
               <Button variant="outline" size="sm" onClick={signOut}>Sair</Button>
             </>
           ) : (
-            <Button asChild size="sm"><Link to="/auth">Entrar</Link></Button>
+            <Button asChild size="sm"><Link to="/auth">Roblox</Link></Button>
           )}
         </nav>
       </div>

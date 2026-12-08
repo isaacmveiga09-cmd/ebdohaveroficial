@@ -1,39 +1,23 @@
 import { createServerFn } from "@tanstack/react-start";
-import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { findRobloxUser, getRobloxDescription, syncProfileRank } from "./roblox.server";
+import { verifiedRobloxId } from "./roblox-identity";
 
-export const startRobloxLink = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((d) => z.object({ username: z.string().trim().min(3).max(20).regex(/^\w+$/) }).parse(d))
-  .handler(async ({ data, context }) => {
-    const u = await findRobloxUser(data.username);
-    if (!u) return { error: "Usuário Roblox não encontrado" };
-    const code = `EBH-${Array.from(crypto.getRandomValues(new Uint8Array(4)), (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    await supabaseAdmin
-      .from("profiles")
-      .update({ roblox_verify_code: `${u.id}:${u.name}:${code}` })
-      .eq("id", context.userId);
-    return { code, username: u.name };
-  });
-
-export const verifyRobloxLink = createServerFn({ method: "POST" })
+export const syncRobloxIdentity = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    const { data, error } = await context.supabase.auth.getUser();
+    if (error || !data.user) throw new Error("Acesso inválido");
+    const robloxId = verifiedRobloxId(data.user.identities ?? []);
+    if (!robloxId) throw new Error("Entre com a sua conta Roblox para sincronizar o perfil");
+    const { getRobloxAccount, syncProfileRank } = await import("./roblox.server");
+    const account = await getRobloxAccount(robloxId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: p } = await supabaseAdmin.from("profiles").select("roblox_verify_code").eq("id", context.userId).single();
-    const [idStr, name, code] = (p?.roblox_verify_code ?? "").split(":");
-    if (!idStr || !name || !code) return { error: "Inicie a vinculação primeiro" };
-    const id = Number(idStr);
-    const desc = await getRobloxDescription(id);
-    if (!desc.includes(code)) return { error: "Código não encontrado na descrição do seu perfil Roblox" };
-    const { error } = await supabaseAdmin
-      .from("profiles")
-      .update({ roblox_user_id: id, roblox_username: name, roblox_verify_code: null })
-      .eq("id", context.userId);
-    if (error) return { error: "Esta conta Roblox já está vinculada a outro militar" };
-    const rank = await syncProfileRank(context.userId, id);
+    const { error: saveError } = await supabaseAdmin.from("profiles").update({
+      roblox_user_id: robloxId, roblox_username: account.name,
+      war_name: account.displayName || account.name, roblox_verify_code: null,
+    }).eq("id", context.userId);
+    if (saveError) throw new Error("Não foi possível vincular esta conta Roblox; ela pode já estar vinculada a outro perfil");
+    const rank = await syncProfileRank(context.userId, robloxId);
     return { ok: true, rank: rank?.name ?? null };
   });
 
@@ -41,7 +25,8 @@ export const syncMyRank = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { data: p } = await context.supabase.from("profiles").select("roblox_user_id").eq("id", context.userId).single();
-    if (!p?.roblox_user_id) return { error: "Conta Roblox não vinculada" };
+    if (!p?.roblox_user_id) return { error: "Entre com o Roblox para vincular sua conta" };
+    const { syncProfileRank } = await import("./roblox.server");
     const r = await syncProfileRank(context.userId, p.roblox_user_id);
     return { ok: true, rank: r?.name ?? null };
   });
@@ -51,7 +36,9 @@ export const adminSyncAll = createServerFn({ method: "POST" })
   .handler(async ({ context }) => {
     const { data: isAdmin } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (!isAdmin) throw new Error("Acesso negado");
-    const { data: rows } = await context.supabase.from("profiles").select("id, roblox_user_id").not("roblox_user_id", "is", null);
+    const { data: rows, error } = await context.supabase.from("profiles").select("id, roblox_user_id").not("roblox_user_id", "is", null);
+    if (error) throw new Error("Não foi possível consultar os militares");
+    const { syncProfileRank } = await import("./roblox.server");
     let n = 0;
     for (const r of rows ?? []) {
       if (r.roblox_user_id) { await syncProfileRank(r.id, r.roblox_user_id); n++; }

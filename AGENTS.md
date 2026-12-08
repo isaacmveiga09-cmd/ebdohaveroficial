@@ -31,6 +31,8 @@ use the editor.
 
 ## Project rules
 - Rank (rank, rank_number) is written only by server code from the Roblox groups API; users have no UPDATE grant on it. Why: rank must reflect the real group.
-- Roblox linking uses a code placed in the Roblox profile description (no OAuth secrets needed). Why: proves account ownership.
+- Roblox login uses Cloud custom OIDC; server profile synchronization reads the verified Auth identity subject and fetches the Roblox account, never client-provided IDs or editable user metadata. Why: account ownership must be verified by the provider.
+- Rank assignment must update the real Roblox group through authorized Open Cloud before reading back and saving rank; never implement local rank overrides. Why: the group remains authoritative.
+- Shared Roblox identity validation and group selection live in a browser-safe helper tested independently of server wrappers. Why: security rules stay testable without RPC transforms.
 - Discord linking uses OAuth via /api/public/discord/callback with DISCORD_CLIENT_ID/DISCORD_CLIENT_SECRET secrets and one-time states in discord_oauth_states. Why: verified identity.
 - First registered account becomes admin (handle_new_user trigger); roles live in user_roles. Why: bootstrap without hardcoded credentials.
