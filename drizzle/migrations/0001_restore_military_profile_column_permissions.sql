@@ -1,0 +1,11 @@
+REVOKE ALL ON public.profiles FROM anon;
+REVOKE ALL ON public.profiles FROM authenticated;
+GRANT SELECT ON public.profiles TO authenticated;
+GRANT UPDATE (division, position) ON public.profiles TO authenticated;
+GRANT ALL ON public.profiles TO service_role;
+REVOKE ALL ON public.discord_oauth_states FROM anon, authenticated;
+GRANT ALL ON public.discord_oauth_states TO service_role;
+REVOKE ALL ON public.user_roles FROM anon;
+GRANT SELECT ON public.user_roles TO authenticated;
+GRANT ALL ON public.user_roles TO service_role;
+COMMENT ON COLUMN public.profiles.roblox_verify_code IS 'DEPRECATED: Roblox ownership is now verified through the Cloud OIDC identity.';
