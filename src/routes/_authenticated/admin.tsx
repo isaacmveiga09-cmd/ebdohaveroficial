@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/_authenticated/admin")({
-  head: () => ({ meta: [{ title: "Painel administrativo — EB do Haver" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [{ title: "Painel administrativo — EB do Haver" }, { name: "description", content: "Gerenciamento autorizado dos militares do EB do Haver." }, { property: "og:title", content: "Painel administrativo — EB do Haver" }, { property: "og:description", content: "Gerenciamento autorizado dos militares." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex" }] }),
   beforeLoad: async ({ context }) => {
     const { data } = await supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (!data) throw redirect({ to: "/perfil" });
