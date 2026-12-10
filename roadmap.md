@@ -7,3 +7,4 @@
 - [x] Preservar privacidade e painel administrativo; testar ficha própria e bloqueio de alteração direta de rank
 - [ ] Promoção pelo site no grupo Roblox — pendente por escolha do proprietário, sem conexão Open Cloud autorizada
 - [x] Verificar telas desktop/mobile e testes das regras de identidade e rank
+- [ ] Investigar erro na conexão Discord relatado pelo usuário
