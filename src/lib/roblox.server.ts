@@ -49,5 +49,5 @@ export async function getGroupRoles() {
   const response = await fetch(`https://groups.roblox.com/v1/groups/${ROBLOX_GROUP_ID}/roles`);
   if (!response.ok) throw new Error("Não foi possível consultar as patentes do grupo");
   const result = await response.json() as { roles: { id: number; name: string; rank: number }[] };
-  return result.roles.filter((role) => role.rank > 0 && role.rank < 255);
+  return result.roles.filter((role) => role.rank > 0);
 }

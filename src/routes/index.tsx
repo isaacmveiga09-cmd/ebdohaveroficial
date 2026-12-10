@@ -1,33 +1,37 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ExternalLink } from "lucide-react";
-import { Brasao } from "@/components/Brasao";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { RobloxLogin } from "@/components/RobloxLogin";
-import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "EB do Haver — Exército Brasileiro" },
-    { name: "description", content: "Portal militar do EB do Haver. Acesso com Roblox e patentes oficiais do grupo 583104645." },
-    { property: "og:title", content: "EB do Haver — Exército Brasileiro" },
-    { property: "og:description", content: "Portal militar com acesso Roblox e conexão Discord." },
+    { title: "EB do Haver — Exército Brasileiro no Roblox" },
+    { name: "description", content: "Hierarquia, divisões, CDP e sua patente no grupo Roblox do EB do Haver." },
+    { property: "og:title", content: "EB do Haver — Exército Brasileiro no Roblox" },
+    { property: "og:description", content: "Portal militar com acesso Roblox." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Index,
 });
+const TILES = [
+  { to: "/hierarquia", t: "Hierarquia", d: "Todas as patentes do grupo, de Recruta a Fundador." },
+  { to: "/divisoes", t: "Divisões", d: "CIE, BPE, BFE e BAC." },
+  { to: "/cdp", t: "CDP e treinos", d: "Espera padrão de 30 minutos entre promoções." },
+] as const;
 function Index() {
-  return <main>
-    <section className="relative overflow-hidden border-b border-border">
-      <div className="mx-auto flex min-h-[calc(100svh-10rem)] max-w-6xl flex-col justify-center px-5 py-12 sm:px-8">
-        <div className="relative z-10">
-          <div className="mb-7 flex items-center gap-3"><span className="h-px w-10 bg-primary" /><p className="text-xs font-semibold uppercase text-primary">Exército Brasileiro</p></div>
-          <h1 className="max-w-3xl font-display text-5xl font-bold uppercase leading-[1.05] sm:text-7xl lg:text-8xl">Exército Brasileiro<br /><span className="text-primary">do Haver</span></h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">Braço forte. Mão amiga.</p>
-          <div className="mt-8"><RobloxLogin /></div>
-          <Button asChild variant="link" className="mt-4 px-0 text-muted-foreground"><a href="https://www.roblox.com/communities/583104645" target="_blank" rel="noreferrer">Grupo oficial no Roblox <ExternalLink className="size-3" /></a></Button>
-        </div>
-        <Brasao className="pointer-events-none absolute right-5 top-16 h-80 w-auto opacity-[0.08] sm:right-16 sm:top-10 sm:h-[30rem] lg:opacity-20" />
-      </div>
+  return <main className="page">
+    <div className="flex flex-col gap-3 pt-2">
+      <span className="font-display text-xs uppercase tracking-[0.16em] text-muted-foreground">Exército Brasileiro no Roblox</span>
+      <h1 className="font-display text-[clamp(2.6rem,13vw,4.4rem)] font-bold uppercase leading-[0.95] tracking-wide">EB DO<br />HAVER</h1>
+      <div className="font-display text-lg tracking-wider text-primary">Braço forte, mão amiga.</div>
+      <p className="max-w-[52ch] text-muted-foreground">Consulte a hierarquia e as divisões, entenda o CDP e acompanhe sua patente no grupo.</p>
+    </div>
+    <section className="chamfer flex flex-col gap-3.5 bg-card p-5">
+      <div><h2 className="font-display text-xl font-bold uppercase">Entrar no portal</h2><p className="text-muted-foreground">Conecte sua conta Roblox. Sem e-mail e sem senha.</p></div>
+      <RobloxLogin />
     </section>
-    <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-xs text-muted-foreground sm:px-8"><span>EB DO HAVER · EXÉRCITO BRASILEIRO</span><span>HONRA · DISCIPLINA · LEALDADE</span></footer>
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
+      {TILES.map((x) => <Link key={x.to} to={x.to} className="chamfer flex flex-col gap-1.5 bg-card px-5 py-4 hover:bg-muted">
+        <b className="font-display text-lg uppercase tracking-wide">{x.t}</b><span className="text-sm text-muted-foreground">{x.d}</span>
+      </Link>)}
+    </div>
   </main>;
 }

@@ -36,3 +36,4 @@ use the editor.
 - Shared Roblox identity validation and group selection live in a browser-safe helper tested independently of server wrappers. Why: security rules stay testable without RPC transforms.
 - Discord linking uses OAuth via /api/public/discord/callback with DISCORD_CLIENT_ID/DISCORD_CLIENT_SECRET secrets and one-time states in discord_oauth_states. Why: verified identity.
 - First registered account becomes admin (handle_new_user trigger); roles live in user_roles. Why: bootstrap without hardcoded credentials.
+- Hierarchy page lists ranks fetched live from the Roblox group, grouped by tag into categories (src/lib/hierarchy.ts). Why: no hand-typed ranks.

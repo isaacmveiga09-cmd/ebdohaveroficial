@@ -30,11 +30,11 @@ export function SiteHeader() {
     navigate({ to: "/auth", replace: true });
   }
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="mx-auto flex h-[60px] max-w-[760px] items-center justify-between gap-3 px-4">
         <Link to="/" className="flex min-w-0 items-center gap-2">
-          <Brasao className="h-10 w-auto shrink-0" />
-          <span className="truncate font-display text-lg font-bold text-foreground">EB DO HAVER</span>
+          <Brasao className="h-8 w-auto shrink-0" />
+          <span className="truncate font-display text-base font-bold tracking-[0.08em] text-foreground">EB DO HAVER</span>
         </Link>
         <nav className="flex shrink-0 items-center gap-1 text-sm">
           {uid ? (
@@ -44,7 +44,7 @@ export function SiteHeader() {
               <Button variant="outline" size="sm" onClick={signOut}>Sair</Button>
             </>
           ) : (
-            <Button asChild size="sm"><Link to="/auth">Roblox</Link></Button>
+            <Button asChild size="sm"><Link to="/auth">Entrar</Link></Button>
           )}
         </nav>
       </div>

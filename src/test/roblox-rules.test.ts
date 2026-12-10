@@ -18,3 +18,12 @@ describe("Roblox identity and authoritative rank", () => {
     expect(selectGroupRank([{ group: { id: 123 }, role: { name: "Other", rank: 255 } }])).toBeNull();
   });
 });
+
+import { groupRoles, splitRole } from "@/lib/hierarchy";
+describe("Hierarchy from the real group", () => {
+  it("splits [TAG] Name", () => expect(splitRole("[CB] Cabo")).toEqual({ tag: "CB", title: "Cabo" }));
+  it("orders highest rank first and keeps unknown tags", () => {
+    const g = groupRoles([{ id: 1, name: "[REC] Recruta", rank: 224 }, { id: 2, name: "[FD] Fundador", rank: 255 }, { id: 3, name: "Novo", rank: 230 }]);
+    expect(g.map((x) => x.name)).toEqual(["Fundadores", "Praças", "Outros"]);
+  });
+});

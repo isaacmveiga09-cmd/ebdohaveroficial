@@ -12,8 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CdpRouteImport } from './routes/cdp'
+import { Route as DivisoesRouteImport } from './routes/divisoes'
+import { Route as HierarquiaRouteImport } from './routes/hierarquia'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
+import { Route as AuthIndexRouteImport } from './routes/auth/index'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as ApiPublicDiscordCallbackRouteImport } from './routes/api/public/discord/callback'
 
@@ -31,6 +35,21 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CdpRoute = CdpRouteImport.update({
+  id: '/cdp',
+  path: '/cdp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DivisoesRoute = DivisoesRouteImport.update({
+  id: '/divisoes',
+  path: '/divisoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HierarquiaRoute = HierarquiaRouteImport.update({
+  id: '/hierarquia',
+  path: '/hierarquia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -40,6 +59,11 @@ const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
   getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthIndexRoute = AuthIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthRoute,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/callback',
@@ -56,17 +80,24 @@ const ApiPublicDiscordCallbackRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteWithChildren
+  '/cdp': typeof CdpRoute
+  '/divisoes': typeof DivisoesRoute
+  '/hierarquia': typeof HierarquiaRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/auth/': typeof AuthIndexRoute
   '/api/public/discord/callback': typeof ApiPublicDiscordCallbackRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/auth': typeof AuthRouteWithChildren
+  '/cdp': typeof CdpRoute
+  '/divisoes': typeof DivisoesRoute
+  '/hierarquia': typeof HierarquiaRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/auth': typeof AuthIndexRoute
   '/api/public/discord/callback': typeof ApiPublicDiscordCallbackRoute
 }
 export interface FileRoutesById {
@@ -74,9 +105,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRouteWithChildren
+  '/cdp': typeof CdpRoute
+  '/divisoes': typeof DivisoesRoute
+  '/hierarquia': typeof HierarquiaRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/auth/': typeof AuthIndexRoute
   '/api/public/discord/callback': typeof ApiPublicDiscordCallbackRoute
 }
 export interface FileRouteTypes {
@@ -84,26 +119,37 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/cdp'
+    | '/divisoes'
+    | '/hierarquia'
     | '/admin'
     | '/perfil'
     | '/auth/callback'
+    | '/auth/'
     | '/api/public/discord/callback'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/auth'
+    | '/cdp'
+    | '/divisoes'
+    | '/hierarquia'
     | '/admin'
     | '/perfil'
     | '/auth/callback'
+    | '/auth'
     | '/api/public/discord/callback'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/cdp'
+    | '/divisoes'
+    | '/hierarquia'
     | '/_authenticated/admin'
     | '/_authenticated/perfil'
     | '/auth/callback'
+    | '/auth/'
     | '/api/public/discord/callback'
   fileRoutesById: FileRoutesById
 }
@@ -111,6 +157,9 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
+  CdpRoute: typeof CdpRoute
+  DivisoesRoute: typeof DivisoesRoute
+  HierarquiaRoute: typeof HierarquiaRoute
   ApiPublicDiscordCallbackRoute: typeof ApiPublicDiscordCallbackRoute
 }
 
@@ -137,6 +186,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cdp': {
+      id: '/cdp'
+      path: '/cdp'
+      fullPath: '/cdp'
+      preLoaderRoute: typeof CdpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/divisoes': {
+      id: '/divisoes'
+      path: '/divisoes'
+      fullPath: '/divisoes'
+      preLoaderRoute: typeof DivisoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hierarquia': {
+      id: '/hierarquia'
+      path: '/hierarquia'
+      fullPath: '/hierarquia'
+      preLoaderRoute: typeof HierarquiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -150,6 +220,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/perfil'
       preLoaderRoute: typeof AuthenticatedPerfilRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/auth/': {
+      id: '/auth/'
+      path: '/'
+      fullPath: '/auth/'
+      preLoaderRoute: typeof AuthIndexRouteImport
+      parentRoute: typeof AuthRoute
     }
     '/auth/callback': {
       id: '/auth/callback'
@@ -183,10 +260,12 @@ const AuthenticatedRouteRouteWithChildren =
 
 interface AuthRouteChildren {
   AuthCallbackRoute: typeof AuthCallbackRoute
+  AuthIndexRoute: typeof AuthIndexRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthCallbackRoute: AuthCallbackRoute,
+  AuthIndexRoute: AuthIndexRoute,
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
@@ -195,6 +274,9 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
+  CdpRoute: CdpRoute,
+  DivisoesRoute: DivisoesRoute,
+  HierarquiaRoute: HierarquiaRoute,
   ApiPublicDiscordCallbackRoute: ApiPublicDiscordCallbackRoute,
 }
 export const routeTree = rootRouteImport
